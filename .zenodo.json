@@ -1,0 +1,32 @@
+{
+  "title": "Certified Two-Sided Bounds for the Eigenvalue Ratio of the Fractional Laplacian on Balls",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/frac-lap-ball-eigenvalues",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>A computer-assisted proof that for every ball in dimensions d = 1 to 10 and every fractional order s in (0, 1), the eigenvalue ratio lambda_2(s)/lambda_1(s) of the restricted fractional Laplacian satisfies strict two-sided bounds rho_d^s &lt; lambda_2(s)/lambda_1(s) &lt; 1 + (rho_d - 1)s &lt; 1 + 4s/d, where rho_d = lambda_2(1)/lambda_1(1) is the classical Dirichlet ratio. Letting s tend to 0 yields strict two-sided bounds log(rho_d) &lt; lambda_2^L(B) - lambda_1^L(B) &lt; rho_d - 1 &lt; 4/d for the logarithmic Laplacian gap on balls. The proof combines Barta's principle and Rayleigh quotients with polynomial-in-s trial functions exact at s = 0 and s = 1, backed by a zero-libm IEEE binary64 directed-rounding C99 interval certificate (-O0 and -O2 byte-identical, 5,792,007 cell evaluations) and an independent 40-digit mpmath cross-check.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "fractional Laplacian",
+    "eigenvalue ratio",
+    "ball",
+    "logarithmic Laplacian",
+    "Barta's principle",
+    "computer-assisted proof",
+    "interval arithmetic"
+  ],
+  "language": "eng"
+}

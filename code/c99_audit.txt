@@ -1,0 +1,6 @@
+CFLAGS=-std=c99 -Wall -Wextra -frounding-math -fno-fast-math -ffp-contract=off -mno-fma -fno-builtin -msse2 -mfpmath=sse
+cert_O2: FMA=0 sqrt=0 x87=0 libm=0
+cert_O0: FMA=0 sqrt=0 x87=0 libm=0
+-O0 == -O2 byte-identical
+sha256_O0=e6ad23f176a46c7ef7c5bbb61e4979275638f08dbe6985ec293ef2c74292d55e
+sha256_O2=e6ad23f176a46c7ef7c5bbb61e4979275638f08dbe6985ec293ef2c74292d55e

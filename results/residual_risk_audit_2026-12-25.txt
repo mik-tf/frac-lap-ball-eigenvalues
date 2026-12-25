@@ -1,0 +1,37 @@
+Residual-Risk Audit Receipt (2026-12-25)
+Paper: Certified Two-Sided Bounds for the Eigenvalue Ratio of the Fractional Laplacian on Balls
+Paper ID: frac-lap-ball-eigenvalues
+
+Upgrade 1 - Outward-rounded printing and 50-digit numerical audit
+- Audited every printf in code/certify.c.
+- Finding: pr(I x) computes I y = mul(x, pt(1e6)) under MXCSR round-toward-+infinity and converts endpoints to integers a = (long)lo(y) (floor for x > 0) and c = (long)hi(y) + 1 (strict ceil for x > 0), printing exact integers via %ld.%06ld with zero glibc floating-point formatting.
+- Audited line 456 ((long)(worst[j] * 1e6) under MXCSR +infinity) against downward-rounded (long)lo(mul(pt(worst[j]), pt(1e6))) across all d = 1..10: 0 differences across all 20 printed slacks (and none are cited in paper.md).
+- 50-digit mpmath audit of code/expected_output.txt and paper.md:
+  - all 12 X_D enclosures strictly enclose j_{D/2-1,1}^2 / 4;
+  - sum of Barta cell evaluations equals 5,792,007 exactly;
+  - all 10 rho_d enclosures strictly enclose (j_{d/2,1}/j_{d/2-1,1})^2 < 1 + 4/d, and all 10 Table 1 4-decimal rounded values match;
+  - max relative width across all 150 R_d(s) enclosures is 0.00134547 < 1.4e-3;
+  - all 30 Table 1 intervals (d = 1..10, s in {1/4, 1/2, 3/4}) are strictly outward-rounded from expected_output.txt (0 inward violations);
+  - Lemma 7 proof bounds (max F'/F = 2.8145 < 3, 3*log(24) + 7 < 96, 1/(e*(15/16)) = 0.3924 < 1) verified.
+- Result: 0 inward-rounded digits in code/expected_output.txt or paper.md.
+
+Upgrade 2 - Paired sabotage controls
+- code/certify.c had no built-in sabotage flags; executed 5 independent paired control-vs-sabotage tests against code/certify.c + code/trials.h at exact identical parameters:
+  - Control 1 (Barta D = 1, args "2 1 1"): PASS (exit 0, 188,401 cells, lower OK, upper at s near 1 OK).
+    - Sabotage 1 (add +0.05 to KLO[0][4][0] in D = 1, box 4): FAIL at "FAIL lower D=1 box=4" (exit 1).
+    - Sabotage 2 (add +0.5 to KUP[0][8][0] in D = 1, box 8): FAIL at "lower OK, upper at s near 1 FAIL" (exit 1).
+  - Control 2 (Part 3 zeros, Rayleigh, ratios, arg "3"): PASS (exit 0, failures 0).
+    - Sabotage 3 (tighten PPW bound from 1 + 4/d to 1 + 2/d): FAIL at "rho<1+4/d FAIL" (exit 1).
+    - Sabotage 4 (collapse X_D upper bracket u = l): FAIL at "ABORT: X_D sign" (exit 2).
+    - Sabotage 5 (shift F(d = 1, side = +1) downward): FAIL exclusively at "d= 1 ... rho^s<R FAIL" (failures 1, exit 1).
+- All 5 sabotage mutations have verified passing controls and fail surgically at their named gates.
+
+Upgrade 3 - Adversarial boundary-hypothesis scan (1,042 points, 25-60 digit mpmath)
+- Theorem 1, Corollary 2, and Lemmas 5, 6, 7 scanned at 1,042 boundary points:
+  - Lemma 5 (Beta product and tail bound): 210 points across s in [1e-10, 1 - 1e-6], b in [1e-4, 20], K in {0, 1, 5, 20, 100};
+  - Lemma 6 (s = 1 eigenfunction identities): 288 points across D = 1..12, y in [1e-10, 1 - 1e-10];
+  - Theorem 1 and Corollary 2 (DKK17b Jacobi-Ritz eigenvalues): 340 points across d = 1..10 and 33 orders s in [1e-8, 1 - 1e-8], plus 10 logarithmic Laplacian slopes at s = 1e-8;
+  - Lemma 7 (tail ratio r_{n+1}/r_n <= 1/2): 204 points across D = 1..12, n = 24..40.
+- Result: 1,042/1,042 points passed, 0 failures.
+
+Status: ALL 3 RESIDUAL-RISK UPGRADES PASS.
