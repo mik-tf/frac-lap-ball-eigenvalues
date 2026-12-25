@@ -42,7 +42,7 @@ The first two inequalities become equalities at $s=0$ and $s=1$. The left one sa
 
 **Keywords.** Fractional Laplacian, eigenvalue ratio, ball, logarithmic Laplacian, Barta's principle, computer-assisted proof, interval arithmetic.
 
-*Version 1.0, 2026-12-25. CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-25. DOI: [10.5281/zenodo.25641773](https://doi.org/10.5281/zenodo.25641773). CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -360,7 +360,7 @@ A separate program recomputes the main quantities by another route: Ritz matrice
 
 # Code and data {#sec.code .unnumbered}
 
-The code and data are archived at https://github.com/mik-tf/frac-lap-ball-eigenvalues; the archived DOI is added in version 1.0.1. The folder `code/` contains the certifier `certify.c`, the table `trials.h` with the script `make_trials.py` that produced it, the independent check `crosscheck.py`, the recorded outputs `expected_output.txt`, `expected_crosscheck.txt` and `c99_audit.txt`, the verification wrappers `run_certifier.sh`, `verify_c99.sh` and `replay_check.sh`, and SHA-256 checksums of all these files in `SHA256SUMS`. The script `replay_check.sh` verifies the checksums, rebuilds everything, compares the outputs and runs the cross-check in about two and a half minutes on two cores. The figures are drawn by `figures/make_figures.py`.
+The code and data are archived at https://github.com/mik-tf/frac-lap-ball-eigenvalues (DOI: 10.5281/zenodo.25641773). The folder `code/` contains the certifier `certify.c`, the table `trials.h` with the script `make_trials.py` that produced it, the independent check `crosscheck.py`, the recorded outputs `expected_output.txt`, `expected_crosscheck.txt` and `c99_audit.txt`, the verification wrappers `run_certifier.sh`, `verify_c99.sh` and `replay_check.sh`, and SHA-256 checksums of all these files in `SHA256SUMS`. The script `replay_check.sh` verifies the checksums, rebuilds everything, compares the outputs and runs the cross-check in about two and a half minutes on two cores. The figures are drawn by `figures/make_figures.py`.
 
 # Use of AI {#sec.ai .unnumbered}
 

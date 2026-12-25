@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-25.
+Version 1.0.1, 2026-12-25.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25641773.svg)](https://doi.org/10.5281/zenodo.25641773)
 
 A computer-assisted proof that for balls in dimensions `1` to `10` and every order `s` in `(0, 1)`, the eigenvalue ratio `lambda_2(s) / lambda_1(s)` of the restricted fractional Laplacian lies strictly between the geometric interpolation `rho_d^s` and the linear interpolation `1 + (rho_d - 1) s`, where `rho_d` is the classical Dirichlet eigenvalue ratio.
 

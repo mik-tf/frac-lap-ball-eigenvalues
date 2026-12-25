@@ -27,7 +27,7 @@ header-includes:
 
 **Keywords.** fractional Laplacian; eigenvalue ratio; jump process; computer-assisted proof; introductory text.
 
-*Version 1.0, 2026-12-25. CC BY 4.0.*
+*Version 1.0.1, 2026-12-25. DOI: [10.5281/zenodo.25641773](https://doi.org/10.5281/zenodo.25641773). CC BY 4.0.*
 
 # Tones and escape
 
